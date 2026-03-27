@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Icon Library</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-sub: #f4f6fb;
+  --bg-card: #f8fafd;
+  --bg-hover: #edf1f9;
+  --border: #dde3f0;
+  --text: #0d1f40;
+  --text-muted: #6b7a99;
+  --accent: #174891;
+  --accent-light: #e8eef8;
+  --accent-hover: #0f3070;
+  --icon-color: #174891;
+  --red: #e03e3e;
+}
+[data-theme="dark"] {
+  --bg: #09090b;
+  --bg-sub: #111318;
+  --bg-card: #15181f;
+  --bg-hover: #1e2230;
+  --border: #2a2f3e;
+  --text: #e8edf8;
+  --text-muted: #6b7a99;
+  --accent: #4a7fd4;
+  --accent-light: #1a2540;
+  --accent-hover: #6a9fe4;
+  --icon-color: #ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;gap:14px}
+.logo{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--accent);flex-shrink:0;display:flex;align-items:center;gap:8px}
+.logo-mark{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:32px;height:32px}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-text .sub{font-size:10px;font-weight:400;color:var(--text-muted);letter-spacing:.03em}
+.search-wrap{flex:1;max-width:380px;position:relative}
+.search-ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.search-input{width:100%;padding:7px 12px 7px 32px;background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;outline:none;transition:border-color .15s}
+.search-input::placeholder{color:var(--text-muted)}
+.search-input:focus{border-color:var(--accent)}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.count-badge{font-size:12px;color:var(--text-muted);padding:0 4px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:500;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--bg-hover);color:var(--text)}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-icon{padding:7px;border-radius:8px;background:transparent;border:1px solid var(--border);cursor:pointer;color:var(--text-muted);transition:all .15s;display:flex;align-items:center;justify-content:center}
+.btn-icon:hover{background:var(--bg-hover);color:var(--text)}
+.btn-danger{background:var(--red);color:#fff;border:none}
+.btn-danger:hover{opacity:.85}
+
+/* RULES BANNER */
+
+/* LAYOUT */
+.layout{display:flex;height:calc(100vh - 56px)}
+.grid-area{flex:1;overflow-y:auto;padding:20px}
+.grid-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.grid-label{font-size:12px;color:var(--text-muted)}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:3px}
+.icon-card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px 6px 10px;border-radius:10px;cursor:pointer;transition:background .1s;gap:7px;border:1px solid transparent;user-select:none}
+.icon-card:hover{background:var(--bg-hover)}
+.icon-card.selected{background:var(--accent-light);border-color:var(--accent)}
+.icon-card svg{width:24px;height:24px;color:var(--icon-color)}
+.icon-card-name{font-size:10px;color:var(--text-muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80px}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:240px;gap:8px;color:var(--text-muted)}
+.empty-state svg{width:36px;height:36px;opacity:.25;color:var(--text-muted)}
+
+/* DETAIL PANEL */
+.detail-panel{width:296px;flex-shrink:0;border-left:1px solid var(--border);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+.detail-panel.hidden{display:none}
+.detail-preview-bg{background:var(--bg-sub);border-radius:14px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:28px;border:1px solid var(--border);position:relative}
+.detail-preview-bg svg{width:100%;height:100%;color:var(--icon-color)}
+.detail-name{font-size:17px;font-weight:600;word-break:break-all}
+.sizes-row{display:flex;align-items:flex-end;gap:14px}
+.size-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.size-item .lbl{font-size:10px;color:var(--text-muted)}
+.size-item svg{color:var(--icon-color)}
+.copy-grid{display:flex;flex-direction:column;gap:5px}
+.copy-row{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s;gap:8px}
+.copy-row:hover{border-color:var(--accent);background:var(--accent-light)}
+.copy-row-left .title{font-size:12px;font-weight:600}
+.copy-row-left .sub{font-size:11px;color:var(--text-muted);margin-top:1px}
+.copy-row svg{width:13px;height:13px;color:var(--text-muted);flex-shrink:0}
+.detail-actions{display:flex;gap:6px;flex-wrap:wrap}
+.detail-delete:hover{background:rgba(224,62,62,.08);border-color:var(--red);color:var(--red)}
+.divider{height:1px;background:var(--border)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{padding:2px 8px;background:var(--bg-sub);border:1px solid var(--border);border-radius:4px;font-size:11px;color:var(--text-muted)}
+
+/* MODALS */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:16px}
+.overlay.hidden{display:none}
+.modal{background:var(--bg);border:1px solid var(--border);border-radius:16px;max-width:100%;max-height:90vh;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.modal-title{font-size:16px;font-weight:600}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-close:hover{background:var(--bg-hover);color:var(--text)}
+
+/* AI GENERATION MODAL */
+#draw-modal-inner{width:560px}
+.ai-modal-body{display:flex;flex-direction:column;gap:0}
+.ai-step{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.ai-step:last-child{border-bottom:none}
+.ai-step-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ai-step-content{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.ai-prompt-label{font-size:12px;font-weight:600;color:var(--text)}
+.ai-prompt-textarea{width:100%;padding:9px 11px;background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;outline:none;resize:none;line-height:1.5}
+.ai-prompt-textarea:focus{border-color:var(--accent)}
+.ai-hint{font-size:11px;color:var(--text-muted);line-height:1.6}
+.ai-preview-area{display:flex;gap:12px;align-items:center}
+.ai-preview-large{width:96px;height:96px;flex-shrink:0;background:var(--bg-sub);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.ai-preview-large svg{color:var(--icon-color)}
+.ai-svg-editor{width:100%;padding:9px 11px;background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:11px;font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;outline:none;resize:vertical;line-height:1.5}
+.ai-svg-editor:focus{border-color:var(--accent)}
+.ai-sizes-row{display:flex;align-items:flex-end;gap:10px}
+
+/* SHARED */
+.rule-section{display:flex;flex-direction:column;gap:5px}
+.rule-head{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.rule-ctrl{width:100%;padding:7px 10px;background:var(--bg-sub);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px;outline:none}
+.rule-ctrl:focus{border-color:var(--accent)}
+.canvas-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.canvas-hint{font-size:11px;color:var(--text-muted)}
+.modal-ft{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.name-input{flex:1;padding:8px 12px;background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;outline:none}
+.name-input:focus{border-color:var(--accent)}
+
+/* EDIT MODAL */
+#edit-modal-inner{width:820px}
+.edit-body{display:grid;grid-template-columns:1fr 280px;gap:16px}
+.editor-area{display:flex;flex-direction:column;gap:8px}
+.svg-editor-wrap{flex:1}
+.svg-editor{width:100%;height:220px;padding:10px;background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;outline:none;resize:vertical;line-height:1.5}
+.svg-editor:focus{border-color:var(--accent)}
+.edit-preview-col{display:flex;flex-direction:column;gap:10px}
+.edit-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.edit-prev-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.edit-prev-item .lbl{font-size:10px;color:var(--text-muted)}
+.edit-prev-bg{background:var(--bg-sub);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.edit-prev-bg svg{color:var(--icon-color)}
+.snap-actions{display:flex;flex-direction:column;gap:5px}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:13px;font-weight:500;opacity:0;transform:translateY(6px);transition:all .2s;z-index:400;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+@media(max-width:700px){
+  .modal-body,.edit-body{grid-template-columns:1fr}
+  .layout{flex-direction:column}
+  .detail-panel{width:100%;border-left:none;border-top:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="var(--accent)" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 14 C11.5 11.5 10 8 10.5 5.5 Q12 3.5 14 4.5 Q16 3.5 17.5 5.5 C18 8 16.5 11.5 14 14 Z"/>
+        <path transform="rotate(60,14,14)" d="M14 14 C11.5 11.5 10 8 10.5 5.5 Q12 3.5 14 4.5 Q16 3.5 17.5 5.5 C18 8 16.5 11.5 14 14 Z"/>
+        <path transform="rotate(120,14,14)" d="M14 14 C11.5 11.5 10 8 10.5 5.5 Q12 3.5 14 4.5 Q16 3.5 17.5 5.5 C18 8 16.5 11.5 14 14 Z"/>
+        <path transform="rotate(180,14,14)" d="M14 14 C11.5 11.5 10 8 10.5 5.5 Q12 3.5 14 4.5 Q16 3.5 17.5 5.5 C18 8 16.5 11.5 14 14 Z"/>
+        <path transform="rotate(240,14,14)" d="M14 14 C11.5 11.5 10 8 10.5 5.5 Q12 3.5 14 4.5 Q16 3.5 17.5 5.5 C18 8 16.5 11.5 14 14 Z"/>
+        <path transform="rotate(300,14,14)" d="M14 14 C11.5 11.5 10 8 10.5 5.5 Q12 3.5 14 4.5 Q16 3.5 17.5 5.5 C18 8 16.5 11.5 14 14 Z"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span>Campus Icons</span>
+      <span class="sub">Icon Library</span>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-ic" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" class="search-input" id="search-input" placeholder="アイコンを検索...">
+  </div>
+  <div class="header-right">
+    <span class="count-badge" id="count-badge"></span>
+    <button class="btn btn-ghost btn-sm" id="import-btn">インポート</button>
+    <button class="btn btn-ghost btn-sm" id="export-btn">エクスポート</button>
+    <button class="btn btn-primary btn-sm" id="new-btn">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      新規作成
+    </button>
+    <button class="btn-icon" id="theme-btn" title="テーマ切替">
+      <svg id="theme-ic" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- DESIGN RULES BANNER -->
+<!-- LAYOUT -->
+<div class="layout">
+  <div class="grid-area" id="grid-area">
+    <div class="grid-top">
+      <span class="grid-label" id="grid-label"></span>
+    </div>
+    <div class="icon-grid" id="icon-grid"></div>
+    <div class="empty-state hidden" id="empty-state">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span id="empty-msg"></span>
+    </div>
+  </div>
+
+  <aside class="detail-panel hidden" id="detail-panel">
+    <div class="detail-preview-bg" id="detail-preview"></div>
+    <div class="detail-name" id="detail-name"></div>
+    <div class="tags" id="detail-tags"></div>
+    <div class="divider"></div>
+    <div class="sizes-row" id="detail-sizes"></div>
+    <div class="divider"></div>
+    <div class="copy-grid" id="copy-grid"></div>
+    <div class="detail-actions" id="detail-actions"></div>
+  </aside>
+</div>
+
+<!-- AI GENERATION MODAL -->
+<div class="overlay hidden" id="draw-overlay">
+  <div class="modal" id="draw-modal-inner">
+    <div class="modal-hd">
+      <span class="modal-title">新規アイコンを作成</span>
+      <button class="modal-close" id="draw-close-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="ai-modal-body">
+
+      <!-- STEP 1 -->
+      <div class="ai-step">
+        <div class="ai-step-num">1</div>
+        <div class="ai-step-content">
+          <div class="ai-prompt-label">作りたいアイコンを日本語で入力</div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <textarea class="ai-prompt-textarea" id="ai-prompt" placeholder="例：スマートフォン、家、ノートとペン、カレンダー" style="height:60px;flex:1"></textarea>
+            <button class="btn btn-primary btn-sm" id="ai-generate-btn" style="white-space:nowrap;flex-shrink:0">プロンプトを生成</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="ai-step" id="ai-step2" style="display:none">
+        <div class="ai-step-num">2</div>
+        <div class="ai-step-content">
+          <div class="ai-prompt-label">このプロンプトをコピーして <a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--accent)">claude.ai</a> に貼り付ける</div>
+          <div style="position:relative">
+            <textarea class="ai-svg-editor" id="ai-claude-prompt" readonly style="height:130px;font-size:11px;background:var(--bg-sub);color:var(--text-muted)"></textarea>
+            <button class="btn btn-ghost btn-sm" id="ai-copy-prompt-btn" style="position:absolute;top:7px;right:7px">コピー</button>
+          </div>
+          <div class="ai-hint">↑ コピー → <a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">claude.ai を開く</a> → チャットに貼り付けて送信</div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="ai-step" id="ai-step3" style="display:none">
+        <div class="ai-step-num">3</div>
+        <div class="ai-step-content">
+          <div class="ai-prompt-label">Claudeの返答からSVGコードをここに貼り付ける</div>
+          <textarea class="ai-svg-editor" id="ai-svg-code" spellcheck="false" placeholder="&lt;path d=&quot;...&quot;/&gt; などのSVGコードを貼り付け" style="height:90px"></textarea>
+          <div class="ai-preview-area" id="ai-preview-area" style="display:none;margin-top:8px">
+            <div class="ai-preview-large" id="ai-preview-large"></div>
+            <div class="ai-sizes-row" id="ai-sizes-row"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-ft">
+      <input type="text" class="name-input" id="icon-name-input" placeholder="アイコン名（例: smartphone）">
+      <input type="text" class="name-input" id="icon-tags-input" placeholder="タグ（カンマ区切り）" style="max-width:180px">
+      <button class="btn btn-primary" id="save-icon-btn">保存</button>
+      <button class="btn btn-ghost" id="draw-cancel-btn">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="overlay hidden" id="edit-overlay">
+  <div class="modal" id="edit-modal-inner">
+    <div class="modal-hd">
+      <span class="modal-title">アイコンを編集 — <span id="edit-icon-name-title"></span></span>
+      <button class="modal-close" id="edit-close-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="edit-body">
+      <div class="editor-area">
+        <div class="rule-head">SVGコード（内部パス・直接編集）</div>
+        <textarea class="svg-editor" id="svg-editor" spellcheck="false" placeholder="&lt;path d=&quot;...&quot;/&gt;&#10;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4&quot;/&gt;"></textarea>
+        <div class="canvas-toolbar">
+          <button class="btn btn-ghost btn-sm" id="edit-snap-grid">0.5pxグリッドスナップ</button>
+          <button class="btn btn-ghost btn-sm" id="edit-snap-axis">H/V軸スナップ</button>
+          <button class="btn btn-ghost btn-sm" id="edit-normalize-rects">矩形の角を丸める</button>
+          <span class="canvas-hint">編集後、自動でプレビューが更新されます</span>
+        </div>
+        <div class="rule-section">
+          <div class="rule-head" style="margin-top:4px">アイコン名</div>
+          <input type="text" class="rule-ctrl" id="edit-name-input" placeholder="icon-name">
+        </div>
+        <div class="rule-section">
+          <div class="rule-head">タグ</div>
+          <input type="text" class="rule-ctrl" id="edit-tags-input" placeholder="tag1, tag2">
+        </div>
+      </div>
+      <div class="edit-preview-col">
+        <div class="rule-head">ライブプレビュー</div>
+        <div class="edit-preview-grid">
+          <div class="edit-prev-item">
+            <div class="edit-prev-bg" style="width:64px;height:64px"><div id="eprev-64"></div></div>
+            <span class="lbl">64px</span>
+          </div>
+          <div class="edit-prev-item">
+            <div class="edit-prev-bg" style="width:48px;height:48px"><div id="eprev-48"></div></div>
+            <span class="lbl">48px</span>
+          </div>
+          <div class="edit-prev-item">
+            <div class="edit-prev-bg" style="width:32px;height:32px"><div id="eprev-32"></div></div>
+            <span class="lbl">32px</span>
+          </div>
+          <div class="edit-prev-item">
+            <div class="edit-prev-bg" style="width:24px;height:24px"><div id="eprev-24"></div></div>
+            <span class="lbl">24px</span>
+          </div>
+          <div class="edit-prev-item">
+            <div class="edit-prev-bg" style="width:16px;height:16px"><div id="eprev-16"></div></div>
+            <span class="lbl">16px</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="snap-actions">
+          <div class="rule-head">デザインルール確認</div>
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.7">
+            ✓ stroke-width: <strong>1.5</strong><br>
+            ✓ linecap: <strong>round</strong><br>
+            ✓ linejoin: <strong>round</strong><br>
+            ✓ viewBox: <strong>0 0 24 24</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft" style="justify-content:flex-end">
+      <button class="btn btn-primary" id="edit-save-btn">保存</button>
+      <button class="btn btn-ghost" id="edit-cancel-btn">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-input" accept=".svg,.json" multiple style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════
+//  CAMPUS ICON DATA (82 icons)
+// ════════════════════════════════════════════════════
+const CAMPUS_ICONS = [
+  // ── Row 1: Navigation
+  {id:'check',name:'check',svg:`<polyline points="20 6 9 17 4 12"/>`,tags:['tick','done','success','confirm']},
+  {id:'circle',name:'circle',svg:`<circle cx="12" cy="12" r="9"/>`,tags:['outline','shape','empty']},
+  {id:'close',name:'close',svg:`<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`,tags:['x','cancel','remove','delete']},
+  {id:'plus',name:'plus',svg:`<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>`,tags:['add','new','create']},
+  {id:'chevron-right',name:'chevron-right',svg:`<polyline points="9 18 15 12 9 6"/>`,tags:['arrow','next','forward']},
+  {id:'chevron-left',name:'chevron-left',svg:`<polyline points="15 18 9 12 15 6"/>`,tags:['arrow','back','previous']},
+  {id:'chevron-up',name:'chevron-up',svg:`<polyline points="18 15 12 9 6 15"/>`,tags:['arrow','up','collapse']},
+  {id:'chevron-down',name:'chevron-down',svg:`<polyline points="6 9 12 15 18 9"/>`,tags:['arrow','down','expand']},
+  {id:'arrow-down',name:'arrow-down',svg:`<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>`,tags:['down','direction','scroll']},
+  {id:'caret-down',name:'caret-down',svg:`<path d="M5 9l7 7 7-7z" fill="currentColor" stroke-linejoin="round"/>`,tags:['sort','filled','select','triangle']},
+  {id:'caret-up',name:'caret-up',svg:`<path d="M5 15l7-7 7 7z" fill="currentColor" stroke-linejoin="round"/>`,tags:['sort','filled','select','triangle']},
+  {id:'alert-triangle',name:'alert-triangle',svg:`<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>`,tags:['warning','caution','error','alert']},
+  {id:'circle-plus',name:'circle-plus',svg:`<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>`,tags:['add','new','create']},
+  {id:'circle-info',name:'circle-info',svg:`<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>`,tags:['info','information','help']},
+  {id:'bookmark',name:'bookmark',svg:`<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>`,tags:['save','favorite','mark']},
+  {id:'bookmark-filled',name:'bookmark-filled',svg:`<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" fill="currentColor"/>`,tags:['save','favorite','marked','filled']},
+  {id:'mail',name:'mail',svg:`<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>`,tags:['email','message','inbox','envelope']},
+  {id:'user',name:'user',svg:`<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,tags:['person','profile','account','member']},
+
+  // ── Row 2: Devices & Files
+  {id:'mobile',name:'mobile',svg:`<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>`,tags:['phone','smartphone','device']},
+  {id:'briefcase',name:'briefcase',svg:`<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`,tags:['work','job','career','bag']},
+  {id:'paperclip',name:'paperclip',svg:`<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>`,tags:['attachment','file','clip']},
+  {id:'image',name:'image',svg:`<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>`,tags:['photo','picture','gallery','media']},
+  {id:'pencil',name:'pencil',svg:`<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>`,tags:['edit','write','modify','pen']},
+  {id:'trash',name:'trash',svg:`<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>`,tags:['delete','remove','bin','discard']},
+  {id:'download',name:'download',svg:`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>`,tags:['save','export','get']},
+  {id:'calendar',name:'calendar',svg:`<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>`,tags:['date','schedule','event','time']},
+  {id:'file',name:'file',svg:`<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>`,tags:['document','page','text']},
+  {id:'star',name:'star',svg:`<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`,tags:['favorite','rating','outline','wish']},
+  {id:'star-filled',name:'star-filled',svg:`<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" stroke="none"/>`,tags:['favorite','rating','filled','rated']},
+  {id:'search',name:'search',svg:`<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>`,tags:['find','magnify','look']},
+  {id:'message',name:'message',svg:`<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`,tags:['chat','bubble','comment','talk']},
+  {id:'video',name:'video',svg:`<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>`,tags:['camera','record','film','movie']},
+  {id:'loader',name:'loader',svg:`<line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/>`,tags:['loading','spinner','refresh','wait']},
+  {id:'external-link',name:'external-link',svg:`<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>`,tags:['open','newtab','share','link']},
+  {id:'users',name:'users',svg:`<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,tags:['group','people','team','members']},
+  {id:'video-solid',name:'video-solid',svg:`<polygon points="23 7 16 12 23 17 23 7" fill="currentColor" stroke="none"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2" fill="currentColor" stroke="none"/>`,tags:['camera','record','filled','solid']},
+  {id:'menu',name:'menu',svg:`<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>`,tags:['hamburger','navigation','lines','list']},
+
+  // ── Row 3: Status & Tools
+  {id:'check-circle',name:'check-circle',svg:`<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>`,tags:['done','success','verify','complete']},
+  {id:'map-pin',name:'map-pin',svg:`<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>`,tags:['location','place','marker','pin','address']},
+  {id:'zoom-in',name:'zoom-in',svg:`<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>`,tags:['search','magnify','enlarge','zoom']},
+  {id:'bell',name:'bell',svg:`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`,tags:['notification','alert','ring','alarm']},
+  {id:'graduation-cap',name:'graduation-cap',svg:`<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>`,tags:['education','school','study','campus','graduate']},
+  {id:'check-small',name:'check-small',svg:`<polyline points="20 6 9 17 4 12"/>`,tags:['tick','done','confirm','small']},
+  {id:'more-horizontal',name:'more-horizontal',svg:`<circle cx="5" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="2" fill="currentColor" stroke="none"/>`,tags:['dots','options','more','ellipsis']},
+  {id:'heart',name:'heart',svg:`<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>`,tags:['like','love','favorite','wish']},
+  {id:'sliders',name:'sliders',svg:`<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>`,tags:['filter','settings','adjust','controls']},
+  {id:'arrow-down-simple',name:'arrow-down-simple',svg:`<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>`,tags:['down','direction','sort']},
+  {id:'save',name:'save',svg:`<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>`,tags:['floppy','disk','storage','save']},
+  {id:'list',name:'list',svg:`<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>`,tags:['lines','items','menu','bullet']},
+  {id:'copy',name:'copy',svg:`<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,tags:['duplicate','clipboard','copy']},
+  {id:'chevron-right-circle',name:'chevron-right-circle',svg:`<circle cx="12" cy="12" r="10"/><polyline points="10 8 14 12 10 16"/>`,tags:['next','navigate','forward','button']},
+  {id:'grid',name:'grid',svg:`<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>`,tags:['layout','view','tiles','gallery']},
+  {id:'grid-plus',name:'grid-plus',svg:`<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><line x1="17.5" y1="14" x2="17.5" y2="21"/><line x1="14" y1="17.5" x2="21" y2="17.5"/>`,tags:['layout','add','new','create']},
+  {id:'clipboard-check',name:'clipboard-check',svg:`<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 14l2 2 4-4"/>`,tags:['task','done','todo','checklist']},
+  {id:'file-download',name:'file-download',svg:`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="13" x2="12" y2="18"/><polyline points="9 16 12 19 15 16"/>`,tags:['document','export','download','file']},
+
+  // ── Row 4: Buildings & Controls
+  {id:'building-2',name:'building-2',svg:`<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M2 22h20"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>`,tags:['skyscraper','office','building','corporate']},
+  {id:'circle-x',name:'circle-x',svg:`<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>`,tags:['error','cancel','no','close']},
+  {id:'play',name:'play',svg:`<polygon points="5 3 19 12 5 21 5 3"/>`,tags:['start','media','begin','video']},
+  {id:'clipboard',name:'clipboard',svg:`<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/>`,tags:['paste','copy','document','board']},
+  {id:'upload',name:'upload',svg:`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>`,tags:['share','send','export','up']},
+  {id:'clock',name:'clock',svg:`<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,tags:['time','history','schedule','clock']},
+  {id:'filter',name:'filter',svg:`<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>`,tags:['sort','funnel','narrow','search']},
+  {id:'folder-open',name:'folder-open',svg:`<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="2" y1="12" x2="22" y2="12"/>`,tags:['directory','files','open','browse']},
+  {id:'settings',name:'settings',svg:`<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`,tags:['gear','config','preferences','option']},
+  {id:'folder-plus',name:'folder-plus',svg:`<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>`,tags:['add','new','directory','create']},
+  {id:'file-edit',name:'file-edit',svg:`<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>`,tags:['edit','modify','write','document']},
+  {id:'refresh',name:'refresh',svg:`<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>`,tags:['reload','update','sync','rotate']},
+  {id:'replay-forward',name:'replay-forward',svg:`<path d="M21 2v6h-6"/><path d="M21 13a9 9 0 1 1-3-7.7L21 8"/><text x="12" y="15" font-size="6.5" font-family="system-ui,sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text>`,tags:['replay','forward','10','media','skip']},
+  {id:'replay-back',name:'replay-back',svg:`<path d="M3 2v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 8"/><text x="12" y="15" font-size="6.5" font-family="system-ui,sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text>`,tags:['replay','back','10','media','rewind']},
+  {id:'play-filled',name:'play-filled',svg:`<path d="M5 6 Q5 3 7.5 4.5 L17 11 Q19 12 17 13 L7.5 19.5 Q5 21 5 18 Z" fill="currentColor" stroke="none"/>`,tags:['start','media','filled','play']},
+  {id:'pause',name:'pause',svg:`<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`,tags:['media','stop','wait','hold']},
+  {id:'volume-low',name:'volume-low',svg:`<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>`,tags:['audio','sound','speaker','quiet']},
+
+  // ── Row 5: Media & Advanced
+  {id:'volume-high',name:'volume-high',svg:`<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>`,tags:['audio','loud','sound','speaker']},
+  {id:'volume-x',name:'volume-x',svg:`<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`,tags:['mute','silent','no-audio','off']},
+  {id:'repeat',name:'repeat',svg:`<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>`,tags:['loop','replay','repeat','cycle']},
+  {id:'archive',name:'archive',svg:`<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/>`,tags:['box','store','hide','archive']},
+  {id:'chevrons-right',name:'chevrons-right',svg:`<polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/>`,tags:['fast','forward','skip','double']},
+];
+
+// ════════════════════════════════════════════════════
+//  APP STATE
+// ════════════════════════════════════════════════════
+let state = { icons: [], search: '', selectedId: null, dark: false };
+
+const DEFAULT_IDS = new Set(CAMPUS_ICONS.map(ic => ic.id));
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('campus-icons-v2');
+    if (saved) {
+      state.icons = JSON.parse(saved);
+      // 既存セーブデータにデフォルトフラグを付与
+      state.icons.forEach(ic => { if (DEFAULT_IDS.has(ic.id)) ic.isDefault = true; });
+    } else {
+      state.icons = CAMPUS_ICONS.map(ic => ({...ic, isDefault: true, createdAt: Date.now()}));
+    }
+    const t = localStorage.getItem('campus-theme');
+    state.dark = t === 'dark';
+  } catch(e) {
+    state.icons = CAMPUS_ICONS.map(ic => ({...ic, isDefault: true, createdAt: Date.now()}));
+  }
+}
+function saveIcons() { localStorage.setItem('campus-icons-v2', JSON.stringify(state.icons)); }
+
+// ════════════════════════════════════════════════════
+//  SVG HELPERS
+// ════════════════════════════════════════════════════
+function makeSVG(inner, size, sw, linecap, linejoin, color) {
+  sw = sw ?? 1.5; linecap = linecap || 'round'; linejoin = linejoin || 'round'; color = color || 'currentColor';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="${linecap}" stroke-linejoin="${linejoin}">${inner}</svg>`;
+}
+
+// ════════════════════════════════════════════════════
+//  AI ICON GENERATION (Claude API)
+// ════════════════════════════════════════════════════
+function iconColor() { return state.dark ? '#ffffff' : '#174891'; }
+
+const AI_PROMPT_TEMPLATE = (iconDesc) => `以下のデザインルールに従ってSVGアイコンを作成してください。
+
+【デザインルール】
+- viewBox: 0 0 24 24
+- stroke-width: 1.5（固定）
+- stroke-linecap: round
+- stroke-linejoin: round
+- fill: none（線アイコン）または fill="currentColor"（塗りつぶし図形）
+- rect要素は必ず rx="2" を付ける
+- スタイル：フラット、ミニマル、線画アイコン。3D・影・グラデーションなし
+- 座標範囲：2〜22に収める
+
+【出力形式】
+<svg>タグは不要。内部のパス要素のみ出力してください。
+説明文・コードブロック記号（\`\`\`）も不要です。
+
+【作成するアイコン】
+${iconDesc}`;
+
+function generateIcon() {
+  const desc = document.getElementById('ai-prompt').value.trim();
+  if (!desc) { toast('アイコンの説明を入力してください'); return; }
+
+  const prompt = AI_PROMPT_TEMPLATE(desc);
+  document.getElementById('ai-claude-prompt').value = prompt;
+  document.getElementById('ai-step2').style.display = 'flex';
+  document.getElementById('ai-step3').style.display = 'flex';
+}
+
+function updateAIPreview(code) {
+  if (!code.trim()) {
+    document.getElementById('ai-preview-area').style.display = 'none';
+    return;
+  }
+  const col = iconColor();
+  const large = document.getElementById('ai-preview-large');
+  if (large) large.innerHTML = makeSVG(code, 72, 1.5, 'round', 'round', col);
+  const sizes = document.getElementById('ai-sizes-row');
+  if (sizes) sizes.innerHTML = [16, 24, 32, 48].map(sz =>
+    `<div class="size-item">${makeSVG(code,sz,1.5,'round','round',col)}<span class="lbl">${sz}</span></div>`
+  ).join('');
+  document.getElementById('ai-preview-area').style.display = 'flex';
+}
+
+// ════════════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════════════
+function filtered() {
+  const q = state.search.toLowerCase().trim();
+  return q ? state.icons.filter(ic => ic.name.toLowerCase().includes(q) || (ic.tags||[]).some(t=>t.toLowerCase().includes(q))) : state.icons;
+}
+
+function renderGrid() {
+  const icons = filtered();
+  const grid = document.getElementById('icon-grid');
+  document.getElementById('grid-label').textContent = `${icons.length} アイコン`;
+  document.getElementById('count-badge').textContent = `${state.icons.length} 件`;
+  const empty = document.getElementById('empty-state');
+  if (!icons.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    document.getElementById('empty-msg').textContent = state.search ? `「${state.search}」は見つかりません` : 'アイコンがありません';
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = icons.map(ic => {
+    const sel = ic.id === state.selectedId ? ' selected' : '';
+    return `<div class="icon-card${sel}" data-id="${ic.id}" title="${ic.name}">
+      ${makeSVG(ic.svg, 24, 1.5, 'round', 'round', 'currentColor')}
+      <span class="icon-card-name">${ic.name}</span>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.icon-card').forEach(c => c.addEventListener('click', () => selectIcon(c.dataset.id)));
+}
+
+function renderDetail() {
+  const panel = document.getElementById('detail-panel');
+  if (!state.selectedId) { panel.classList.add('hidden'); return; }
+  const ic = state.icons.find(x => x.id === state.selectedId);
+  if (!ic) { panel.classList.add('hidden'); return; }
+  panel.classList.remove('hidden');
+
+  document.getElementById('detail-preview').innerHTML = makeSVG(ic.svg, '100%', 1.5, 'round', 'round', 'currentColor');
+  document.getElementById('detail-name').textContent = ic.name;
+  document.getElementById('detail-tags').innerHTML = (ic.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('detail-sizes').innerHTML = [16,24,32,48].map(sz =>
+    `<div class="size-item">${makeSVG(ic.svg,sz,1.5,'round','round','currentColor')}<span class="lbl">${sz}</span></div>`).join('');
+
+  document.getElementById('copy-grid').innerHTML = `
+    <div class="copy-row" data-action="svg" data-id="${ic.id}">
+      <div class="copy-row-left"><div class="title">SVGをコピー</div><div class="sub">完全なSVGタグ付き</div></div>
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </div>
+    <div class="copy-row" data-action="path" data-id="${ic.id}">
+      <div class="copy-row-left"><div class="title">パスのみコピー</div><div class="sub">SVG内部コードのみ</div></div>
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </div>
+    <div class="copy-row" data-action="dl" data-id="${ic.id}">
+      <div class="copy-row-left"><div class="title">SVGダウンロード</div><div class="sub">.svgファイルとして保存</div></div>
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </div>`;
+  document.getElementById('copy-grid').querySelectorAll('.copy-row').forEach(r =>
+    r.addEventListener('click', () => copyAction(r.dataset.action, r.dataset.id)));
+
+  const delBtn = ic.isDefault
+    ? '' // デフォルトアイコンは削除不可
+    : `<button class="btn btn-ghost btn-sm detail-delete" id="del-ic-btn">削除</button>`;
+  document.getElementById('detail-actions').innerHTML =
+    `<button class="btn btn-ghost btn-sm" id="edit-ic-btn">✏️ 編集</button>${delBtn}`;
+  document.getElementById('edit-ic-btn').addEventListener('click', () => openEditModal(ic.id));
+  if (!ic.isDefault) {
+    document.getElementById('del-ic-btn').addEventListener('click', () => deleteIcon(ic.id));
+  }
+}
+
+function selectIcon(id) {
+  state.selectedId = state.selectedId === id ? null : id;
+  renderGrid(); renderDetail();
+}
+
+// ════════════════════════════════════════════════════
+//  COPY / DOWNLOAD
+// ════════════════════════════════════════════════════
+function copyAction(action, id) {
+  const ic = state.icons.find(x => x.id === id);
+  if (!ic) return;
+  if (action === 'svg') {
+    copyText(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">\n  ${ic.svg}\n</svg>`);
+    toast('SVGをコピーしました');
+  } else if (action === 'path') {
+    copyText(ic.svg); toast('パスをコピーしました');
+  } else if (action === 'dl') {
+    const BRAND = '#00478F';
+    // currentColor → ブランドカラーに置換（fill/stroke 両対応）
+    const colored = ic.svg.replace(/currentColor/g, BRAND);
+    const content = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${BRAND}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">\n  ${colored}\n</svg>`;
+    const blob = new Blob([content], {type:'image/svg+xml'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `${ic.name}.svg`; a.click();
+    URL.revokeObjectURL(a.href); toast(`${ic.name}.svg をダウンロード`);
+  }
+}
+function copyText(t) {
+  navigator.clipboard.writeText(t).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value=t; ta.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+function deleteIcon(id) {
+  const ic = state.icons.find(x => x.id === id);
+  if (!ic || ic.isDefault) { toast('デフォルトアイコンは削除できません'); return; }
+  if (!confirm(`「${ic.name}」を削除しますか？`)) return;
+  state.icons = state.icons.filter(x => x.id !== id);
+  if (state.selectedId === id) state.selectedId = null;
+  saveIcons(); renderGrid(); renderDetail(); toast(`「${ic.name}」を削除しました`);
+}
+
+// ════════════════════════════════════════════════════
+//  DRAW (AI GENERATION) MODAL
+// ════════════════════════════════════════════════════
+function openDrawModal() {
+  document.getElementById('draw-overlay').classList.remove('hidden');
+  document.getElementById('icon-name-input').value = '';
+  document.getElementById('icon-tags-input').value = '';
+  document.getElementById('ai-prompt').value = '';
+  document.getElementById('ai-claude-prompt').value = '';
+  document.getElementById('ai-svg-code').value = '';
+  document.getElementById('ai-preview-area').style.display = 'none';
+  document.getElementById('ai-step2').style.display = 'none';
+  document.getElementById('ai-step3').style.display = 'none';
+}
+function closeDrawModal() { document.getElementById('draw-overlay').classList.add('hidden'); }
+
+function saveNewIcon() {
+  let name = document.getElementById('icon-name-input').value.trim();
+  if (!name) { toast('アイコン名を入力してください'); return; }
+  const svg = document.getElementById('ai-svg-code').value.trim();
+  if (!svg) { toast('先にアイコンを生成してください'); return; }
+  name = name.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  let id = name, n = 1;
+  while (state.icons.find(x => x.id === id)) id = `${name}-${n++}`;
+  const tags = document.getElementById('icon-tags-input').value.split(',').map(t=>t.trim()).filter(Boolean);
+  state.icons.push({id, name, svg, tags, isDefault: false, createdAt: Date.now()});
+  saveIcons(); closeDrawModal(); renderGrid(); selectIcon(id);
+  toast(`「${name}」を追加しました`);
+}
+
+// ════════════════════════════════════════════════════
+//  EDIT MODAL
+// ════════════════════════════════════════════════════
+let editingId = null;
+
+function openEditModal(id) {
+  const ic = state.icons.find(x => x.id === id);
+  if (!ic) return;
+  editingId = id;
+  document.getElementById('edit-icon-name-title').textContent = ic.name;
+  document.getElementById('edit-name-input').value = ic.name;
+  document.getElementById('edit-tags-input').value = (ic.tags||[]).join(', ');
+  document.getElementById('svg-editor').value = ic.svg;
+  document.getElementById('edit-overlay').classList.remove('hidden');
+  updateEditPreview();
+}
+function closeEditModal() { document.getElementById('edit-overlay').classList.add('hidden'); editingId = null; }
+
+function updateEditPreview() {
+  const code = document.getElementById('svg-editor').value;
+  const col = iconColor();
+  [[64,'eprev-64'],[48,'eprev-48'],[32,'eprev-32'],[24,'eprev-24'],[16,'eprev-16']].forEach(([sz,id]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = makeSVG(code, sz, 1.5, 'round', 'round', col);
+  });
+}
+
+// Snap SVG path coordinates to grid
+function snapSVGCode(code, grid) {
+  return code.replace(/(-?\d+\.?\d*)/g, (m) => {
+    const n = parseFloat(m);
+    if (isNaN(n)) return m;
+    return String(Math.round(n/grid)*grid);
+  });
+}
+
+// Snap near-H/V segments in SVG paths
+function axisSnapSVGCode(code) {
+  // Parse simple M/L commands and snap
+  return code.replace(/([ML])\s*(-?\d+\.?\d*)\s+(-?\d+\.?\d*)\s*([ML])\s*(-?\d+\.?\d*)\s+(-?\d+\.?\d*)/g,
+    (m, c1, x1, y1, c2, x2, y2) => {
+      let nx2 = parseFloat(x2), ny2 = parseFloat(y2);
+      const dx = Math.abs(nx2 - parseFloat(x1)), dy = Math.abs(ny2 - parseFloat(y1));
+      if (dx < 1.5 && dy > 1.5) nx2 = parseFloat(x1); // vertical
+      if (dy < 1.5 && dx > 1.5) ny2 = parseFloat(y1); // horizontal
+      return `${c1} ${x1} ${y1} ${c2} ${rn(nx2)} ${rn(ny2)}`;
+    }
+  );
+}
+
+// Add rx="2" to rect elements without it
+function roundRects(code) {
+  return code.replace(/<rect([^/]*?)(\/?>)/g, (m, attrs, close) => {
+    if (/rx=/.test(attrs)) return m;
+    return `<rect${attrs} rx="2"${close}`;
+  });
+}
+
+function saveEdit() {
+  if (!editingId) return;
+  const ic = state.icons.find(x => x.id === editingId);
+  if (!ic) return;
+  let name = document.getElementById('edit-name-input').value.trim();
+  name = name || ic.name;
+  name = name.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+  const tags = document.getElementById('edit-tags-input').value.split(',').map(t=>t.trim()).filter(Boolean);
+  ic.svg = document.getElementById('svg-editor').value;
+  ic.name = name;
+  ic.id = name;
+  ic.tags = tags;
+  saveIcons(); closeEditModal(); renderGrid(); renderDetail();
+  toast('保存しました');
+}
+
+// ════════════════════════════════════════════════════
+//  IMPORT / EXPORT
+// ════════════════════════════════════════════════════
+function handleFiles(files) {
+  Array.from(files).forEach(f => {
+    const r = new FileReader();
+    r.onload = e => {
+      if (f.name.endsWith('.json')) {
+        try {
+          const data = JSON.parse(e.target.result);
+          const arr = Array.isArray(data) ? data : [data];
+          let added = 0;
+          arr.forEach(ic => {
+            if (ic.name && ic.svg) {
+              const id = ic.id || ic.name.toLowerCase().replace(/\s+/g,'-');
+              if (!state.icons.find(x=>x.id===id)) {
+                state.icons.push({id, name:ic.name, svg:ic.svg, tags:ic.tags||[], isDefault:false, createdAt:Date.now()});
+                added++;
+              }
+            }
+          });
+          saveIcons(); renderGrid(); toast(`${added}件インポートしました`);
+        } catch { toast('JSONの解析に失敗しました'); }
+      } else if (f.name.endsWith('.svg')) {
+        const doc = new DOMParser().parseFromString(e.target.result, 'image/svg+xml');
+        const svgEl = doc.querySelector('svg');
+        if (!svgEl) { toast('無効なSVGです'); return; }
+        const inner = Array.from(svgEl.children).filter(el=>!['defs','title','desc','style'].includes(el.tagName.toLowerCase())).map(el=>el.outerHTML).join('');
+        const base = f.name.replace(/\.svg$/i,'').toLowerCase().replace(/\s+/g,'-');
+        let id = base, n = 1;
+        while (state.icons.find(x=>x.id===id)) id = `${base}-${n++}`;
+        state.icons.push({id, name:base, svg:inner, tags:[], isDefault:false, createdAt:Date.now()});
+        saveIcons(); renderGrid(); toast(`${base}をインポートしました`);
+      }
+    };
+    r.readAsText(f);
+  });
+}
+
+// ════════════════════════════════════════════════════
+//  THEME
+// ════════════════════════════════════════════════════
+function setTheme(dark) {
+  state.dark = dark;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  localStorage.setItem('campus-theme', dark ? 'dark' : 'light');
+  const ic = document.getElementById('theme-ic');
+  ic.innerHTML = dark
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+}
+
+// ════════════════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════════════════
+let _tt;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+function init() {
+  loadState();
+  setTheme(state.dark);
+  renderGrid();
+  renderDetail();
+
+  document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; renderGrid(); });
+  document.getElementById('new-btn').addEventListener('click', openDrawModal);
+  document.getElementById('draw-close-btn').addEventListener('click', closeDrawModal);
+  document.getElementById('draw-cancel-btn').addEventListener('click', closeDrawModal);
+  document.getElementById('draw-overlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeDrawModal(); });
+  document.getElementById('ai-generate-btn').addEventListener('click', generateIcon);
+  document.getElementById('ai-copy-prompt-btn').addEventListener('click', () => {
+    const txt = document.getElementById('ai-claude-prompt').value;
+    copyText(txt);
+    toast('プロンプトをコピーしました');
+  });
+  document.getElementById('ai-svg-code').addEventListener('input', e => updateAIPreview(e.target.value));
+  document.getElementById('save-icon-btn').addEventListener('click', saveNewIcon);
+
+  // Edit modal
+  document.getElementById('edit-close-btn').addEventListener('click', closeEditModal);
+  document.getElementById('edit-cancel-btn').addEventListener('click', closeEditModal);
+  document.getElementById('edit-overlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeEditModal(); });
+  document.getElementById('svg-editor').addEventListener('input', updateEditPreview);
+  document.getElementById('edit-save-btn').addEventListener('click', saveEdit);
+  document.getElementById('edit-snap-grid').addEventListener('click', () => {
+    const ed = document.getElementById('svg-editor');
+    ed.value = snapSVGCode(ed.value, 0.5);
+    updateEditPreview(); toast('0.5pxグリッドにスナップしました');
+  });
+  document.getElementById('edit-snap-axis').addEventListener('click', () => {
+    const ed = document.getElementById('svg-editor');
+    ed.value = axisSnapSVGCode(ed.value);
+    updateEditPreview(); toast('H/V軸にスナップしました');
+  });
+  document.getElementById('edit-normalize-rects').addEventListener('click', () => {
+    const ed = document.getElementById('svg-editor');
+    ed.value = roundRects(ed.value);
+    updateEditPreview(); toast('矩形の角を丸めました (rx="2")');
+  });
+
+  // Import/Export
+  document.getElementById('import-btn').addEventListener('click', () => document.getElementById('file-input').click());
+  document.getElementById('file-input').addEventListener('change', e => { handleFiles(e.target.files); e.target.value=''; });
+  document.getElementById('export-btn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state.icons, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'campus-icons.json'; a.click();
+    URL.revokeObjectURL(a.href); toast('エクスポートしました');
+  });
+
+  // Theme
+  document.getElementById('theme-btn').addEventListener('click', () => setTheme(!state.dark));
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key==='Escape') {
+      if (!document.getElementById('edit-overlay').classList.contains('hidden')) closeEditModal();
+      else if (!document.getElementById('draw-overlay').classList.contains('hidden')) closeDrawModal();
+      else if (state.selectedId) { state.selectedId=null; renderGrid(); renderDetail(); }
+    }
+  });
+
+  // Drag & Drop
+  document.getElementById('grid-area').addEventListener('dragover', e => e.preventDefault());
+  document.getElementById('grid-area').addEventListener('drop', e => { e.preventDefault(); handleFiles(e.dataTransfer.files); });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
